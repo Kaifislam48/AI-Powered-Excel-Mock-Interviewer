@@ -1,0 +1,1583 @@
+[
+  {
+    "transcript": [
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel? Describe the steps and any formulas you'd use.",
+        "level": "basic",
+        "answer": "I would sum the Q1 columns using SUM, e.g. =SUM(B2:D2) for row totals or SUM(B:B) for a column.",
+        "score": 85,
+        "rationale": "Detected SUM concept. Good concise explanation.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 85
+  },
+  {
+    "transcript": [
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel? Describe the steps and any formulas you'd use.",
+        "level": "basic",
+        "answer": "=SUMIFS(B2:B100, A2:A100, \">=01-Jan-2025\", A2:A100, \"<=31-Mar-2025\")",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references. When would you use each?",
+        "level": "basic",
+        "answer": "Relative references change when copied (e.g., =A1+B1 \u2192 =A2+B2), while absolute references stay fixed with $ (e.g., =$A$1+B1), so use relative for repeating row/column formulas and absolute when pointing to a constant value like a tax rate.\n\n",
+        "score": 28,
+        "rationale": "Detected concepts: Cell Reference. Moderate detail (+5).",
+        "recommendations": []
+      },
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID? Explain two approaches.",
+        "level": "intermediate",
+        "answer": "1. VLOOKUP\nIf IDs are in column A and emails in column C:\n\n=VLOOKUP(12345, A2:C1000, 3, FALSE)\n12345 = the customer ID to find.\n\nA2:C1000 = the full table.\n\n3 = the column number for Email.\n\nFALSE = exact match.\n\n2. INDEX + MATCH (more flexible and recommended)\n\n=INDEX(C2:C1000, MATCH(12345, A2:A1000, 0))\nMATCH finds the row of the ID in column A.\n\nINDEX returns the email from column C in that row.\n\nAdvantage: Works even if the Email column isn\u2019t to the right of the ID.",
+        "score": 56,
+        "rationale": "Detected concepts: INDEX/MATCH, VLOOKUP. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions). Which functions or features would you use?",
+        "level": "intermediate",
+        "answer": "1. SUMIFS function (formula-based):\nIf A2:A100 = Region, B2:B100 = Product, and C2:C100 = Sales:\n\n=SUMIFS(C2:C100, A2:A100, \"East\", B2:B100, \"Laptop\")\nThis adds sales where Region = East and Product = Laptop.\n\nYou can replace \"East\" and \"Laptop\" with cell references for flexibility.\n\n2. PivotTable (feature-based):\n\nInsert PivotTable from the dataset.\n\nPlace Region in Rows, Product in Columns (or as a second row field).\n\nPlace Sales in Values \u2192 set to \u201cSum.\u201d\n\nExcel instantly shows totals by Region and Product in a matrix.",
+        "score": 33,
+        "rationale": "Detected concepts: SUMIFS. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 5,
+        "question": "Given messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel to clean and analyze it?",
+        "level": "advanced",
+        "answer": "1. Import the data properly\n\nUse Get & Transform (Power Query) \u2192 \u201cGet Data \u2192 From Text/CSV.\u201d\n\nThis creates a query instead of pasting raw CSVs.\n\n2. Clean and shape in Power Query\n\nRemove empty rows/columns.\n\nSplit or merge columns if needed (e.g., split \u201cCustomer Name\u201d into First/Last).\n\nChange data types (dates, numbers, text).\n\nRename columns consistently.\n\nFilter out irrelevant rows (e.g., test data, errors).\n\n3. Load the cleaned data\n\nLoad into an Excel Table or directly into a PivotTable Data Model.\n\nThis table becomes the consistent, structured dataset for analysis.\n\n4. Automate refresh\n\nEach week, drop the new CSV into the same folder (or select file on refresh).\n\nJust click Refresh All \u2192 Power Query automatically applies the same cleaning steps.\n\n5. Build analysis/reporting layer\n\nUse PivotTables, PivotCharts, or formulas (SUMIFS/XLOOKUP) on the cleaned table.\n\nOptionally create a Dashboard sheet summarizing key metrics (sales by region, product, etc.).",
+        "score": 56,
+        "rationale": "Detected concepts: PivotTable, Power Query. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas. Give an example use-case for each.",
+        "level": "advanced",
+        "answer": "1. PivotTable \u2192 For quick summaries & exploration\n\nBest when you want to analyze and slice data interactively without writing formulas.\n\nExample: Summarizing sales by region and quarter, with the ability to drill down or add filters.\n\nStrength: Fast, flexible, easy to refresh.\n\n2. Power Query \u2192 For data cleaning & repeatable pipelines\n\nBest when raw data is messy or comes in regularly and needs transformation before analysis.\n\nExample: Weekly CSVs where you need to remove duplicates, split columns, and standardize formats before loading into Excel.\n\nStrength: Automates cleanup, ensures consistency, and handles large datasets better than formulas.\n\n3. Formulas (SUMIFS, XLOOKUP, etc.) \u2192 For custom calculations & flexible models\n\nBest when you need specific, cell-level logic integrated into a sheet or dashboard.\n\nExample: A dynamic model that calculates commission per salesperson using =SUMIFS() for their sales, or pulling specific KPIs with XLOOKUP().\n\nStrength: Transparent, customizable, and integrates directly into other Excel models.",
+        "score": 56,
+        "rationale": "Detected concepts: PivotTable, Power Query. Answer length indicates detail (+10).",
+        "recommendations": []
+      }
+    ],
+    "average_score": 38.166666666666664
+  },
+  {
+    "transcript": [
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel? Describe the steps and any formulas you'd use.",
+        "level": "basic",
+        "answer": "=SUMIFS(B2:B100, A2:A100, \">=01-Jan-2025\", A2:A100, \"<=31-Mar-2025\")",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references. When would you use each?",
+        "level": "basic",
+        "answer": "Relative references change when copied (e.g., =A1+B1 \u2192 =A2+B2), while absolute references stay fixed with $ (e.g., =$A$1+B1), so use relative for repeating row/column formulas and absolute when pointing to a constant value like a tax rate.\n\n",
+        "score": 28,
+        "rationale": "Detected concepts: Cell Reference. Moderate detail (+5).",
+        "recommendations": []
+      },
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID? Explain two approaches.",
+        "level": "intermediate",
+        "answer": "1. VLOOKUP\nIf IDs are in column A and emails in column C:\n\n=VLOOKUP(12345, A2:C1000, 3, FALSE)\n12345 = the customer ID to find.\n\nA2:C1000 = the full table.\n\n3 = the column number for Email.\n\nFALSE = exact match.\n\n2. INDEX + MATCH (more flexible and recommended)\n\n=INDEX(C2:C1000, MATCH(12345, A2:A1000, 0))\nMATCH finds the row of the ID in column A.\n\nINDEX returns the email from column C in that row.\n\nAdvantage: Works even if the Email column isn\u2019t to the right of the ID.",
+        "score": 56,
+        "rationale": "Detected concepts: INDEX/MATCH, VLOOKUP. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions). Which functions or features would you use?",
+        "level": "intermediate",
+        "answer": "1. SUMIFS function (formula-based):\nIf A2:A100 = Region, B2:B100 = Product, and C2:C100 = Sales:\n\n=SUMIFS(C2:C100, A2:A100, \"East\", B2:B100, \"Laptop\")\nThis adds sales where Region = East and Product = Laptop.\n\nYou can replace \"East\" and \"Laptop\" with cell references for flexibility.\n\n2. PivotTable (feature-based):\n\nInsert PivotTable from the dataset.\n\nPlace Region in Rows, Product in Columns (or as a second row field).\n\nPlace Sales in Values \u2192 set to \u201cSum.\u201d\n\nExcel instantly shows totals by Region and Product in a matrix.",
+        "score": 33,
+        "rationale": "Detected concepts: SUMIFS. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 5,
+        "question": "Given messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel to clean and analyze it?",
+        "level": "advanced",
+        "answer": "1. Import the data properly\n\nUse Get & Transform (Power Query) \u2192 \u201cGet Data \u2192 From Text/CSV.\u201d\n\nThis creates a query instead of pasting raw CSVs.\n\n2. Clean and shape in Power Query\n\nRemove empty rows/columns.\n\nSplit or merge columns if needed (e.g., split \u201cCustomer Name\u201d into First/Last).\n\nChange data types (dates, numbers, text).\n\nRename columns consistently.\n\nFilter out irrelevant rows (e.g., test data, errors).\n\n3. Load the cleaned data\n\nLoad into an Excel Table or directly into a PivotTable Data Model.\n\nThis table becomes the consistent, structured dataset for analysis.\n\n4. Automate refresh\n\nEach week, drop the new CSV into the same folder (or select file on refresh).\n\nJust click Refresh All \u2192 Power Query automatically applies the same cleaning steps.\n\n5. Build analysis/reporting layer\n\nUse PivotTables, PivotCharts, or formulas (SUMIFS/XLOOKUP) on the cleaned table.\n\nOptionally create a Dashboard sheet summarizing key metrics (sales by region, product, etc.).",
+        "score": 56,
+        "rationale": "Detected concepts: PivotTable, Power Query. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas. Give an example use-case for each.",
+        "level": "advanced",
+        "answer": "1. PivotTable \u2192 For quick summaries & exploration\n\nBest when you want to analyze and slice data interactively without writing formulas.\n\nExample: Summarizing sales by region and quarter, with the ability to drill down or add filters.\n\nStrength: Fast, flexible, easy to refresh.\n\n2. Power Query \u2192 For data cleaning & repeatable pipelines\n\nBest when raw data is messy or comes in regularly and needs transformation before analysis.\n\nExample: Weekly CSVs where you need to remove duplicates, split columns, and standardize formats before loading into Excel.\n\nStrength: Automates cleanup, ensures consistency, and handles large datasets better than formulas.\n\n3. Formulas (SUMIFS, XLOOKUP, etc.) \u2192 For custom calculations & flexible models\n\nBest when you need specific, cell-level logic integrated into a sheet or dashboard.\n\nExample: A dynamic model that calculates commission per salesperson using =SUMIFS() for their sales, or pulling specific KPIs with XLOOKUP().\n\nStrength: Transparent, customizable, and integrates directly into other Excel models.",
+        "score": 56,
+        "rationale": "Detected concepts: PivotTable, Power Query. Answer length indicates detail (+10).",
+        "recommendations": []
+      }
+    ],
+    "average_score": 38.166666666666664
+  },
+  {
+    "transcript": [
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel? Describe the steps and any formulas you'd use.",
+        "level": "basic",
+        "answer": "In Excel, cell references control how formulas behave when copied across cells:\n\n1. Relative cell references (default):\n\nExample: =A1 + B1\n\nIf copied one row down, it becomes =A2 + B2.\n\nThe reference shifts based on position.\n\nUse case: When applying the same formula across multiple rows/columns (e.g., multiplying each row\u2019s price \u00d7 quantity).\n\n2. Absolute cell references:\n\nExample: =$A$1 + B1\n\nThe $ locks the row and/or column. Copying this formula keeps A1 fixed, while B1 adjusts.\n\nUse case: When you always want to reference a fixed value, such as a tax rate, discount percentage, or exchange rate stored in one cell.\n\n\ud83d\udc49 Summary:\n\nUse relative when you want the formula to adapt as it moves.\n\nUse absolute when you want part (or all) of the reference to stay fixed, regardless of where the formula is copied.",
+        "score": 33,
+        "rationale": "Detected concepts: Cell Reference. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references. When would you use each?",
+        "level": "basic",
+        "answer": "Two common ways to look up a customer\u2019s email by their ID in Excel are:\n\n1. VLOOKUP\nIf IDs are in column A and emails in column C:\n\n=VLOOKUP(12345, A2:C1000, 3, FALSE)\n12345 = the customer ID to find.\n\nA2:C1000 = the full table.\n\n3 = the column number for Email.\n\nFALSE = exact match.\n\n2. INDEX + MATCH (more flexible and recommended)\n\n=INDEX(C2:C1000, MATCH(12345, A2:A1000, 0))\nMATCH finds the row of the ID in column A.\n\nINDEX returns the email from column C in that row.\n\nAdvantage: Works even if the Email column isn\u2019t to the right of the ID.",
+        "score": 10,
+        "rationale": "No target concepts detected by heuristics. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID? Explain two approaches.",
+        "level": "intermediate",
+        "answer": "To sum sales by region and product (two conditions), I\u2019d use one of these approaches:\n\n1. SUMIFS function (formula-based):\nIf A2:A100 = Region, B2:B100 = Product, and C2:C100 = Sales:\n\n=SUMIFS(C2:C100, A2:A100, \"East\", B2:B100, \"Laptop\")\nThis adds sales where Region = East and Product = Laptop.\n\nYou can replace \"East\" and \"Laptop\" with cell references for flexibility.\n\n2. PivotTable (feature-based):\n\nInsert PivotTable from the dataset.\n\nPlace Region in Rows, Product in Columns (or as a second row field).\n\nPlace Sales in Values \u2192 set to \u201cSum.\u201d\n\nExcel instantly shows totals by Region and Product in a matrix.\n\n\ud83d\udc49 Best practice: Use PivotTables for reporting and exploration, but SUMIFS when you need formulas embedded in your sheet.",
+        "score": 33,
+        "rationale": "Detected concepts: SUMIFS. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions). Which functions or features would you use?",
+        "level": "intermediate",
+        "answer": "Here\u2019s how I\u2019d set up a repeatable pipeline in Excel for messy weekly CSV transaction data:\n\n1. Import the data properly\n\nUse Get & Transform (Power Query) \u2192 \u201cGet Data \u2192 From Text/CSV.\u201d\n\nThis creates a query instead of pasting raw CSVs.\n\n2. Clean and shape in Power Query\n\nRemove empty rows/columns.\n\nSplit or merge columns if needed (e.g., split \u201cCustomer Name\u201d into First/Last).\n\nChange data types (dates, numbers, text).\n\nRename columns consistently.\n\nFilter out irrelevant rows (e.g., test data, errors).\n\n3. Load the cleaned data\n\nLoad into an Excel Table or directly into a PivotTable Data Model.\n\nThis table becomes the consistent, structured dataset for analysis.\n\n4. Automate refresh\n\nEach week, drop the new CSV into the same folder (or select file on refresh).\n\nJust click Refresh All \u2192 Power Query automatically applies the same cleaning steps.\n\n5. Build analysis/reporting layer\n\nUse PivotTables, PivotCharts, or formulas (SUMIFS/XLOOKUP) on the cleaned table.\n\nOptionally create a Dashboard sheet summarizing key metrics (sales by region, product, etc.).\n\n\ud83d\udc49 Best practice: Keep raw data untouched, do all cleaning in Power Query, and keep reports separate. This ensures consistency and minimal manual work each week.",
+        "score": 10,
+        "rationale": "No target concepts detected by heuristics. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 5,
+        "question": "Given messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel to clean and analyze it?",
+        "level": "advanced",
+        "answer": "1. PivotTable \u2192 For quick summaries & exploration\n\nBest when you want to analyze and slice data interactively without writing formulas.\n\nExample: Summarizing sales by region and quarter, with the ability to drill down or add filters.\n\nStrength: Fast, flexible, easy to refresh.\n\n2. Power Query \u2192 For data cleaning & repeatable pipelines\n\nBest when raw data is messy or comes in regularly and needs transformation before analysis.\n\nExample: Weekly CSVs where you need to remove duplicates, split columns, and standardize formats before loading into Excel.\n\nStrength: Automates cleanup, ensures consistency, and handles large datasets better than formulas.\n\n3. Formulas (SUMIFS, XLOOKUP, etc.) \u2192 For custom calculations & flexible models\n\nBest when you need specific, cell-level logic integrated into a sheet or dashboard.\n\nExample: A dynamic model that calculates commission per salesperson using =SUMIFS() for their sales, or pulling specific KPIs with XLOOKUP().\n\nStrength: Transparent, customizable, and integrates directly into other Excel models.\n\n\ud83d\udc49 Summary:\n\nUse PivotTables to explore/visualize,\n\nPower Query to clean/transform before analysis,\n\nFormulas for fine-grained, cell-level logic in dashboards and reports.\n\nWould you like me to also show how these three could be combined in one workflow (messy CSV \u2192 Power Query \u2192 PivotTable \u2192 Formula-based KPIs)?\n\n",
+        "score": 56,
+        "rationale": "Detected concepts: PivotTable, Power Query. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas. Give an example use-case for each.",
+        "level": "advanced",
+        "answer": "PivotTable \u2192 Best for quick, interactive summaries of clean data. Example: Summarize total sales by Region and Product with slicers to filter by Year.\n\nPower Query \u2192 Best for cleaning, reshaping, and combining raw or messy data before analysis. Example: Import weekly CSVs, remove duplicates, split \u201cCustomer Name\u201d into First/Last, then load into Excel as a structured table.\n\nFormulas (e.g., SUMIFS, XLOOKUP, INDEX/MATCH) \u2192 Best for building custom calculations or dashboards that require cell-level logic. Example: Calculate commission per salesperson with =SUMIFS(Sales, RepRange, RepName) and pull specific targets with XLOOKUP().\n\n\ud83d\udc49 In practice, you often use them together: Power Query to clean, PivotTable to explore, and formulas to customize outputs.",
+        "score": 56,
+        "rationale": "Detected concepts: PivotTable, Power Query. Answer length indicates detail (+10).",
+        "recommendations": []
+      }
+    ],
+    "average_score": 33.0
+  },
+  {
+    "timestamp": "2025-09-12T20:04:27.191566",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:19:24.249876",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:19:46.134569",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:22:18.411391",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:27:00.285503",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:27:25.755137",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:39:20.633540",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:39:48.279924",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:39:49.578761",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:39:54.023234",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:39:57.759884",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:39:58.609771",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:39:58.828268",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:40:00.140953",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:45:34.348195",
+    "transcript": [
+      {
+        "question_id": 7,
+        "question": "How do you use conditional formatting to highlight top 10 values in Excel?",
+        "level": "basic",
+        "answer": "1. Select the data range\nFirst, select the cells where you want to apply the formatting.\nExample: If your data is in A1:A50, highlight that range.\n\n2. Open Conditional Formatting\nGo to the Home tab on the Ribbon.\n\nIn the Styles group, click Conditional Formatting.\n\n3. Choose \u201cTop/Bottom Rules\u201d\nFrom the dropdown, hover over Top/Bottom Rules.\n\nThen click Top 10 Items\u2026.\n\n4. Set up the Top 10 Rule\nA dialog box appears:\n\nBy default, it says Format values that rank in the Top 10.\n\nYou can change the number (e.g., 5, 20, etc.).\n\nSo if you only want the top 5, change the number to 5.\n\n5. Apply Formatting\nClick the Format\u2026 button to choose how you want the highlighted cells to look:\n\nChange Fill Color (e.g., light green background).\n\nChange Font color, Bold, etc.\n\nAfter selecting your style, click OK.\n\nFinally, click OK again in the Conditional Formatting dialog box.\n\nNow the top 10 values (or however many you chose) will be automatically highlighted.\n\n\ud83d\udd04 How It Works\nExcel dynamically updates the formatting.\n\nIf the data changes, the highlighting will automatically adjust to always reflect the current top 10 values",
+        "score": 10,
+        "rationale": "No target concepts detected by heuristics. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 9,
+        "question": "How would you create a dynamic dashboard combining PivotTables and charts?",
+        "level": "advanced",
+        "answer": "1. Prepare Your Data\nMake sure your data is structured like a proper Excel Table:\n\nEach column has a clear header (e.g., Date, Region, Product, Sales).\n\nNo blank rows or merged cells.\n\nConvert the dataset into a table:\n\nSelect the data \u2192 press Ctrl + T \u2192 check \u201cMy table has headers.\u201d\n\nTables automatically expand when you add new data, keeping your PivotTables dynamic.\n\n2. Insert a PivotTable\nClick anywhere inside your data table.\n\nGo to Insert \u2192 PivotTable.\n\nPlace it on a new worksheet (recommended for clarity).\n\nDrag fields into the PivotTable field list:\n\nRows: Categories you want to analyze (e.g., Product, Region).\n\nValues: Metrics to calculate (e.g., Sum of Sales, Average Profit).\n\nColumns: Optional grouping (e.g., Year, Quarter).\n\nFilters: For top-level filtering (e.g., Region = East/West).\n\n3. Build Multiple PivotTables (if needed)\nDashboards often need more than one view:\n\nExample:\n\nPivotTable 1 \u2192 Sales by Region.\n\nPivotTable 2 \u2192 Sales by Product Category.\n\nPivotTable 3 \u2192 Monthly Trend.\n\n4. Insert PivotCharts\nSelect a PivotTable \u2192 go to Insert \u2192 Charts \u2192 PivotChart.\n\nChoose chart types that best represent your data:\n\nColumn/Bar chart \u2192 Compare regions/products.\n\nLine chart \u2192 Show sales trends over time.\n\nPie/Doughnut \u2192 Show market share.\n\nCombo chart \u2192 Compare sales vs profit margin.\n\n\ud83d\udca1 Pro Tip: Use consistent colors and avoid too many chart types \u2014 it keeps the dashboard clean.\n\n5. Add Interactivity with Slicers\nSelect a PivotTable \u2192 Insert \u2192 Slicer.\n\nChoose fields like Region, Product, Year.\n\nNow you can click slicer buttons to filter all PivotTables and PivotCharts.\n\nTo connect one slicer to multiple PivotTables:\n\nRight-click the slicer \u2192 Report Connections \u2192 check all PivotTables you want it to control.\n\n6. Add a Timeline (for dates)\nIf you have a Date field:\n\nSelect PivotTable \u2192 Insert Timeline.\n\nDrag across months/years/quarters to dynamically filter all charts.\n\n7. Arrange the Dashboard Layout\nMove charts, slicers, and PivotTables into a single worksheet (the dashboard sheet).\n\nTips:\n\nUse Insert \u2192 Shapes \u2192 Rectangle to create background panels.\n\nAlign charts and slicers neatly (use Format \u2192 Align tools).\n\nResize slicers so they look consistent (right-click slicer \u2192 Size & Properties).\n\n8. Automate Updates\nSince your PivotTables are based on an Excel Table:\n\nAdding new data automatically expands the range.\n\nJust click Refresh All (Data tab \u2192 Refresh All) to update everything.\n\nFor automation, you can even record a simple macro to refresh with one click.\n\n\ud83d\uddbc Example Layout of a Dashboard\nTop row: Title (\u201cSales Dashboard\u201d), Date slicer, Region slicer.\n\nLeft panel: KPI cards (Total Sales, Profit, Growth %).\n\nCenter: Column chart (Sales by Region).\n\nRight: Pie chart (Product Share).\n\nBottom: Line chart (Monthly Trend).\n\nThis way, managers can click a slicer (e.g., \u201cWest Region\u201d or \u201c2024\u201d) and instantly see updated charts.\n\n\u26a1 Extra Tips\nConditional Formatting inside PivotTables \u2192 highlight top 5 products.\n\nCalculated Fields \u2192 add custom metrics (like Profit Margin = Profit/Sales).\n\nNamed Ranges + Dynamic Arrays \u2192 allow integration with formulas if you want to extend beyond PivotTables.\n\nPower Pivot \u2192 if data is very large or comes from multiple tables, enable Power Pivot to create relationships.\n\n\u2705 In short:\n\nClean & convert data to a Table.\n\nCreate PivotTables for different metrics.\n\nTurn them into PivotCharts.\n\nAdd Slicers/Timeline for interactivity.\n\nArrange everything neatly in one dashboard sheet.\n\n",
+        "score": 56,
+        "rationale": "Detected concepts: Array Formula, PivotTable. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions).",
+        "level": "intermediate",
+        "answer": ". Using a PivotTable (Best for dynamic reports)\nThis is the easiest and most flexible way.\n\nSteps:\nSelect your dataset (e.g., with columns: Region, Product, Sales).\n\nGo to Insert \u2192 PivotTable.\n\nPlace PivotTable on a new sheet.\n\nIn the PivotTable field list:\n\nDrag Region to Rows.\n\nDrag Product to Columns.\n\nDrag Sales to Values (it will default to Sum of Sales).\n\n\u2705 You now have a matrix view of Sales by Region and Product.\nExample output:\n\nRegion\tProduct A\tProduct B\tProduct C\tGrand Total\nEast\t12,000\t8,500\t9,200\t29,700\nWest\t15,300\t7,800\t6,400\t29,500\nNorth\t11,700\t9,600\t8,300\t29,600\nTotal\t39,000\t25,900\t23,900\t88,800\n\ud83d\udcd0 2. Using SUMIFS Formula (For custom formulas)\nIf you don\u2019t want a PivotTable, you can use SUMIFS.\n\nFormula structure:\n=SUMIFS(SalesRange, RegionRange, \"East\", ProductRange, \"Product A\")\nSalesRange \u2192 column with sales values.\n\nRegionRange \u2192 column with region names.\n\nProductRange \u2192 column with product names.\n\n\"East\" and \"Product A\" are your conditions.\n\n\u2705 This sums all sales where Region = East AND Product = Product A.\n\nExample\nSuppose your dataset is in A2:C20:\n\nA (Region)\tB (Product)\tC (Sales)\nEast\tProduct A\t500\nEast\tProduct B\t800\nWest\tProduct A\t600\nFormula for East + Product A:\n\n=SUMIFS($C$2:$C$20, $A$2:$A$20, \"East\", $B$2:$B$20, \"Product A\")\nResult = 500.\n\n\u26a1 3. Using SUMPRODUCT (Array method, very flexible)\nYou can also do this with SUMPRODUCT, which is powerful for more complex conditions.\n\nFormula:\n=SUMPRODUCT(($A$2:$A$20=\"East\")*($B$2:$B$20=\"Product A\"), $C$2:$C$20)\nHow it works:\n\n($A$2:$A$20=\"East\") \u2192 creates a TRUE/FALSE array for Region.\n\n($B$2:$B$20=\"Product A\") \u2192 creates another array for Product.\n\nMultiplying them gives 1 only when both are TRUE.\n\nThen it multiplies by Sales column and sums it up.\n\n\u2705 Same result as SUMIFS, but handles trickier cases like OR conditions.\n\n\ud83c\udfaf 4. Dynamic Table with Multiple Conditions\nIf you want a full summary (like PivotTable but with formulas), you can use SUMIFS in a structured table.\n\nExample:\n\nSuppose column headers in E1:G1 are Product A, Product B, Product C.\n\nRegions are listed in column D (East, West, North).\n\nIn cell E2:\n\n=SUMIFS($C$2:$C$20, $A$2:$A$20, $D2, $B$2:$B$20, E$1)\nCopy across and down.\n\nYou\u2019ll get a Region vs Product matrix with totals.\n\n\ud83d\udd11 When to Use Which\nQuick summary for reports \u2192 PivotTable.\n\nCustom formula-based summary in one cell \u2192 SUMIFS.\n\nComplex/multiple OR conditions \u2192 SUMPRODUCT.\n\nDynamic \u201cmatrix\u201d with formulas \u2192 SUMIFS across a grid.",
+        "score": 27,
+        "rationale": "Detected concepts: SUMIFS. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel?",
+        "level": "basic",
+        "answer": "1. Understand What Q1 Means\nQ1 = First quarter of the year = January, February, March.\n\nSo we need to add up all sales records where the date falls in those months.\n\n2. If Sales Data Is Already Filtered by Q1\nIf your worksheet already has a column just for Q1 sales, then it\u2019s very simple:\n\n=SUM(C2:C20)\nWhere C2:C20 is the range containing Q1 sales values.\n\n3. If You Have a Date Column (More Common)\nImagine you have this dataset:\n\nDate\tRegion\tSales\n05-Jan-2024\tEast\t500\n12-Feb-2024\tWest\t700\n20-Apr-2024\tNorth\t900\nHere, you want to sum only Jan\u2013Mar.\n\nOption A: Use SUMIFS\n=SUMIFS(C2:C100, A2:A100, \">=01-Jan-2024\", A2:A100, \"<=31-Mar-2024\")\nC2:C100 \u2192 sales values.\n\nA2:A100 \u2192 date column.\n\nThe criteria make sure only dates from Jan 1 to Mar 31 are included.\n\n\u2705 This gives you total sales for Q1.\n\nOption B: Use MONTH() inside SUMPRODUCT\n=SUMPRODUCT((MONTH(A2:A100)<=3)*(C2:C100))\nMONTH(A2:A100)<=3 \u2192 checks if the date is Jan, Feb, or Mar.\n\nMultiplies by sales values to include only those.\n\n4. If Using a PivotTable (Beginner-Friendly)\nInsert a PivotTable from your dataset.\n\nDrag Date to Rows and Sales to Values.\n\nGroup Dates \u2192 Right-click a date \u2192 Group \u2192 By Quarters.\n\nNow you\u2019ll see totals for Q1, Q2, Q3, Q4 automatically.\n\n\u2705 This is the easiest if you\u2019re reporting by quarter.\n\n\ud83c\udfaf Quick Answer (Basic Level)\nIf you already have Q1 sales in one column \u2192\n\n=SUM(C2:C20)\nIf you have dates \u2192\n\n=SUMIFS(SalesRange, DateRange, \">=01-Jan-2024\", DateRange, \"<=31-Mar-2024\")",
+        "score": 56,
+        "rationale": "Detected concepts: AutoFill, SUM. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 5,
+        "question": "Given messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel?",
+        "level": "advanced",
+        "answer": "1. Identify the Problems in Your CSVs (Messy Data Issues)\nTypical issues in raw CSVs:\n\nExtra headers, blank rows, merged cells.\n\nWrong data types (numbers stored as text, inconsistent dates).\n\nDuplicate rows or missing values.\n\nExtra columns you don\u2019t need.\n\nInconsistent formatting (e.g., \u201cEast\u201d vs \u201ceast\u201d vs \u201cEAST\u201d).\n\nYour pipeline should be designed to clean and standardize these automatically.\n\n2. Use Power Query (Get & Transform)\nThe best tool in Excel for repeatable pipelines is Power Query.\n\nSteps:\nGo to Data \u2192 Get Data \u2192 From File \u2192 From Text/CSV.\n\nSelect your weekly CSV file.\n\nIn the Power Query Editor:\n\nRemove top rows / blank rows.\n\nRename columns consistently.\n\nChange data types (Sales = number, Date = date).\n\nFilter out irrelevant rows (like headers repeated mid-file).\n\nSplit or merge columns if necessary.\n\nTrim & clean text (Transform \u2192 Format).\n\nRemove duplicates if needed.\n\nClick Close & Load \u2192 load into an Excel Table.\n\n\ud83d\udca1 Each week, when a new CSV arrives (with same structure), you just hit Refresh All \u2014 Power Query reapplies all those steps automatically.\n\n3. Standardize File Location (Optional but Useful)\nSave all weekly CSVs into the same folder.\n\nUse Data \u2192 Get Data \u2192 From Folder.\n\nPower Query will combine all CSVs in that folder into a single cleaned dataset.\n\nEach week, drop the new CSV into that folder, refresh, and it\u2019s included.\n\n\u2705 No need to manually import each new file!\n\n4. Automate Data Checks\nAdd conditional columns to flag issues (e.g., missing customer IDs, negative sales).\n\nUse IF or Power Query conditional logic to highlight errors.\n\nExample: If SaleAmount < 0, flag as \u201cCheck Transaction\u201d.\n\n5. Build Reporting Layer (PivotTables & Charts)\nOnce you have the clean dataset:\n\nCreate PivotTables for weekly/monthly totals, sales by region, etc.\n\nAdd PivotCharts for visualization.\n\nInsert Slicers/Timelines for interactive filtering.\n\nBecause everything is linked to the Power Query output table, refreshing updates the dashboard automatically.\n\n6. Document & Save the Pipeline\nSave your steps in Power Query (they are automatically stored).\n\nOptionally rename steps in the Query Editor so it\u2019s clear what each step does (e.g., \u201cRemove Blank Rows\u201d, \u201cConvert to Date\u201d).\n\nKeep a simple README sheet in your workbook explaining:\n\nWhere to place new CSVs.\n\nHow to refresh data.\n\nWhat the output tables/dashboards mean.\n\n7. Extra Enhancements\nDynamic Naming: Use parameters in Power Query to handle files with different names (e.g., \u201cTransactions_Week36.csv\u201d).\n\nScheduled Refresh: If using Power BI or Office 365, you can automate refresh schedules (Excel alone requires manual refresh).\n\nMacros (VBA): For repetitive post-processing tasks outside Power Query, you can add a macro (e.g., formatting reports, emailing files).\n\n",
+        "score": 56,
+        "rationale": "Detected concepts: PivotTable, Power Query. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 8,
+        "question": "Explain the difference between COUNTIF and SUMIF functions.",
+        "level": "intermediate",
+        "answer": "1. What They Do\nCOUNTIF \u2192 Counts the number of cells that meet a condition.\n\nSUMIF \u2192 Sums (adds up) the values in cells that meet a condition.\n\n2. Syntax\nCOUNTIF\n=COUNTIF(range, criteria)\nrange \u2192 The cells you want to evaluate.\n\ncriteria \u2192 The condition to match (e.g., \">100\", \"East\", A1).\n\n\u2705 Returns how many cells meet that condition.\n\nSUMIF\n=SUMIF(range, criteria, [sum_range])\nrange \u2192 The cells you want to check for the condition.\n\ncriteria \u2192 The condition (same as COUNTIF).\n\nsum_range (optional) \u2192 The cells to add if condition is met.\n\n\u2705 Returns the total of the matching numbers.\n\n3. Examples\nCOUNTIF Example\nDataset:\n\nRegion\tSales\nEast\t120\nWest\t90\nEast\t150\nNorth\t80\nFormula:\n\n=COUNTIF(A2:A5, \"East\")\n\ud83d\udc49 Counts how many times East appears in column A.\nResult = 2.\n\nSUMIF Example\nUsing the same dataset:\n\n=SUMIF(A2:A5, \"East\", B2:B5)\n\ud83d\udc49 Sums sales where Region = East.\nResult = 120 + 150 = 270.\n\n4. Key Differences\nFeature\tCOUNTIF\tSUMIF\nPurpose\tCounts cells matching criteria\tSums values matching criteria\nReturn type\tA number of items\tA total (sum)\nParameters\trange, criteria\trange, criteria, [sum_range]\nUse case\t\u201cHow many orders over $100?\u201d\t\u201cWhat\u2019s the total sales over $100?\u201d\n5. When to Use\nUse COUNTIF if you need to count occurrences (frequency).\n\nUse SUMIF if you need to aggregate totals (value sums).\n\n\u2705 Quick Recap:\n\nCOUNTIF = counts how many cells meet a condition.\n\nSUMIF = sums the values of cells that meet a condition.",
+        "score": 27,
+        "rationale": "Detected concepts: SUMIFS. Answer length indicates detail (+10).",
+        "recommendations": []
+      }
+    ],
+    "average_score": 38.666666666666664
+  },
+  {
+    "timestamp": "2025-09-12T20:48:45.397626",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:48:49.058921",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:49:22.839540",
+    "transcript": [
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID?",
+        "level": "intermediate",
+        "answer": "hbhviobi",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 9,
+        "question": "How would you create a dynamic dashboard combining PivotTables and charts?",
+        "level": "advanced",
+        "answer": "uhbdi",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel?",
+        "level": "basic",
+        "answer": "uihdo",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 8,
+        "question": "Explain the difference between COUNTIF and SUMIF functions.",
+        "level": "intermediate",
+        "answer": "ijdklnoil",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 7,
+        "question": "How do you use conditional formatting to highlight top 10 values in Excel?",
+        "level": "basic",
+        "answer": "kkjdbnl",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references.",
+        "level": "basic",
+        "answer": "jhrihoihi",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  },
+  {
+    "timestamp": "2025-09-12T20:55:25.107618",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:55:36.107668",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T20:55:58.863086",
+    "transcript": [
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas.",
+        "level": "advanced",
+        "answer": "hsdbjkbfl",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references.",
+        "level": "basic",
+        "answer": "oihefugio",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions).",
+        "level": "intermediate",
+        "answer": "oiuyt",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 7,
+        "question": "How do you use conditional formatting to highlight top 10 values in Excel?",
+        "level": "basic",
+        "answer": "iuyf",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID?",
+        "level": "intermediate",
+        "answer": "oiujyhg",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 9,
+        "question": "How would you create a dynamic dashboard combining PivotTables and charts?",
+        "level": "advanced",
+        "answer": "uheu",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  },
+  {
+    "timestamp": "2025-09-12T20:56:32.418869",
+    "transcript": [
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas.",
+        "level": "advanced",
+        "answer": "hsdbjkbfl",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references.",
+        "level": "basic",
+        "answer": "oihefugio",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions).",
+        "level": "intermediate",
+        "answer": "oiuyt",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 7,
+        "question": "How do you use conditional formatting to highlight top 10 values in Excel?",
+        "level": "basic",
+        "answer": "iuyf",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID?",
+        "level": "intermediate",
+        "answer": "oiujyhg",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 9,
+        "question": "How would you create a dynamic dashboard combining PivotTables and charts?",
+        "level": "advanced",
+        "answer": "uheu",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  },
+  {
+    "timestamp": "2025-09-12T20:58:24.079120",
+    "transcript": [
+      {
+        "question_id": 8,
+        "question": "Explain the difference between COUNTIF and SUMIF functions.",
+        "level": "intermediate",
+        "answer": "1. Select the data range\nFirst, select the cells where you want to apply the formatting.\nExample: If your data is in A1:A50, highlight that range.\n\n2. Open Conditional Formatting\nGo to the Home tab on the Ribbon.\n\nIn the Styles group, click Conditional Formatting.\n\n3. Choose \u201cTop/Bottom Rules\u201d\nFrom the dropdown, hover over Top/Bottom Rules.\n\nThen click Top 10 Items\u2026.\n\n4. Set up the Top 10 Rule\nA dialog box appears:\n\nBy default, it says Format values that rank in the Top 10.\n\nYou can change the number (e.g., 5, 20, etc.).\n\nSo if you only want the top 5, change the number to 5.\n\n5. Apply Formatting\nClick the Format\u2026 button to choose how you want the highlighted cells to look:\n\nChange Fill Color (e.g., light green background).\n\nChange Font color, Bold, etc.\n\nAfter selecting your style, click OK.\n\nFinally, click OK again in the Conditional Formatting dialog box.\n\nNow the top 10 values (or however many you chose) will be automatically highlighted.",
+        "score": 10,
+        "rationale": "No target concepts detected by heuristics. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions).",
+        "level": "intermediate",
+        "answer": "1. Prepare Your Data\nMake sure your data is structured like a proper Excel Table:\n\nEach column has a clear header (e.g., Date, Region, Product, Sales).\n\nNo blank rows or merged cells.\n\nConvert the dataset into a table:\n\nSelect the data \u2192 press Ctrl + T \u2192 check \u201cMy table has headers.\u201d\n\nTables automatically expand when you add new data, keeping your PivotTables dynamic.\n\n2. Insert a PivotTable\nClick anywhere inside your data table.\n\nGo to Insert \u2192 PivotTable.\n\nPlace it on a new worksheet (recommended for clarity).\n\nDrag fields into the PivotTable field list:\n\nRows: Categories you want to analyze (e.g., Product, Region).\n\nValues: Metrics to calculate (e.g., Sum of Sales, Average Profit).\n\nColumns: Optional grouping (e.g., Year, Quarter).\n\nFilters: For top-level filtering (e.g., Region = East/West).\n\n3. Build Multiple PivotTables (if needed)\nDashboards often need more than one view:\n\nExample:\n\nPivotTable 1 \u2192 Sales by Region.\n\nPivotTable 2 \u2192 Sales by Product Category.\n\nPivotTable 3 \u2192 Monthly Trend.\n\n4. Insert PivotCharts\nSelect a PivotTable \u2192 go to Insert \u2192 Charts \u2192 PivotChart.\n\nChoose chart types that best represent your data:\n\nColumn/Bar chart \u2192 Compare regions/products.\n\nLine chart \u2192 Show sales trends over time.\n\nPie/Doughnut \u2192 Show market share.\n\nCombo chart \u2192 Compare sales vs profit margin.\n\n\ud83d\udca1 Pro Tip: Use consistent colors and avoid too many chart types \u2014 it keeps the dashboard clean.\n\n5. Add Interactivity with Slicers\nSelect a PivotTable \u2192 Insert \u2192 Slicer.\n\nChoose fields like Region, Product, Year.\n\nNow you can click slicer buttons to filter all PivotTables and PivotCharts.\n\nTo connect one slicer to multiple PivotTables:\n\nRight-click the slicer \u2192 Report Connections \u2192 check all PivotTables you want it to control.\n\n6. Add a Timeline (for dates)\nIf you have a Date field:\n\nSelect PivotTable \u2192 Insert Timeline.\n\nDrag across months/years/quarters to dynamically filter all charts.\n\n7. Arrange the Dashboard Layout\nMove charts, slicers, and PivotTables into a single worksheet (the dashboard sheet).\n\nTips:\n\nUse Insert \u2192 Shapes \u2192 Rectangle to create background panels.\n\nAlign charts and slicers neatly (use Format \u2192 Align tools).\n\nResize slicers so they look consistent (right-click slicer \u2192 Size & Properties).\n\n8. Automate Updates\nSince your PivotTables are based on an Excel Table:\n\nAdding new data automatically expands the range.\n\nJust click Refresh All (Data tab \u2192 Refresh All) to update everything.\n\nFor automation, you can even record a simple macro to refresh with one click.\n\n\ud83d\uddbc Example Layout of a Dashboard\nTop row: Title (\u201cSales Dashboard\u201d), Date slicer, Region slicer.\n\nLeft panel: KPI cards (Total Sales, Profit, Growth %).\n\nCenter: Column chart (Sales by Region).\n\nRight: Pie chart (Product Share).\n\nBottom: Line chart (Monthly Trend).",
+        "score": 10,
+        "rationale": "No target concepts detected by heuristics. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 9,
+        "question": "How would you create a dynamic dashboard combining PivotTables and charts?",
+        "level": "advanced",
+        "answer": "n Excel. There are a few different approaches depending on whether you prefer formulas or PivotTables. I\u2019ll go through them all in detail.\n\n\ud83d\udcca 1. Using a PivotTable (Best for dynamic reports)\nThis is the easiest and most flexible way.\n\nSteps:\nSelect yo",
+        "score": 28,
+        "rationale": "Detected concepts: PivotTable. Moderate detail (+5).",
+        "recommendations": []
+      },
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas.",
+        "level": "advanced",
+        "answer": "=SUMIFS(SalesRange, RegionRange, \"East\", ProductRange, \"Product A\")\nSalesRange \u2192 column with sales values.\n\nRegionRange \u2192 column with region names.\n\nProductRange \u2192 column with product names.\n\n\"East\" and \"Product A\" are you",
+        "score": 5,
+        "rationale": "No target concepts detected by heuristics. Moderate detail (+5).",
+        "recommendations": []
+      },
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID?",
+        "level": "intermediate",
+        "answer": "A (Region)\tB (Product)\tC (Sales)\nEast\tProduct A\t500\nEast\tProduct B\t800\nWest\tProduct A\t600\nFormula for East + Product A:\n\n=SUMIFS($C$2:$C$20, $A$2:$A$20, \"East\", $B$2:$B$20, \"Product A\")\nResult = 500.",
+        "score": 22,
+        "rationale": "Detected concepts: SUMIFS. Moderate detail (+5).",
+        "recommendations": []
+      },
+      {
+        "question_id": 5,
+        "question": "Given messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel?",
+        "level": "advanced",
+        "answer": "w it works:\n\n($A$2:$A$20=\"East\") \u2192 creates a TRUE/FALSE array for Region.\n\n($B$2:$B$20=\"Product A\") \u2192 creates another array for Product.\n\nMultiplying them gives 1 only when both are TRUE.\n\nThen it multiplies by Sales column and sums it up.\n\n\u2705 Same result as SUMIFS, but handles trickier cases like OR conditions.\n\n\ud83c\udfaf 4. Dynamic Table with Multiple Conditions\nIf you want a full summary (like PivotTable but with formulas), you can use SUMIFS in a structured table.\n\nExample:\n\nSuppose column headers in E1:G1 are Product A, Product B, Product C.\n\nRegions are listed in column D (East, West, North).\n\nIn cell E2:\n\n=SUMIFS($C$2:$C$20, $A$2:$A$20, $D2, $B$2:$B$20, E$1)\nCopy across and down.\n\nYou\u2019ll get a Region vs Product matrix with totals.\n\n\ud83d\udd11 When to Use Which\nQuick summary for reports \u2192 PivotTable.\n\nCustom formula-based summary in one cell \u2192 SUMIFS.\n\nComplex/multiple OR conditions \u2192 SUMPRODUCT.\n\nDynamic \u201cmatrix\u201d with formulas \u2192 SUMIFS across a grid.\n\n\ud83d\udc49 Do you want me to also show you how to combine this with a dynamic dropdown menu (so you can select Region & Product from dropdowns and automatically see the total sales)?\n\nYou said:\nQuestion 4 of 6 \u2014 Level: Basic\n\nHow would you calculate the total sales for Q1 using Excel?\nChatGPT said:\nGreat \u2014 let\u2019s break this down step by step. Since this is Level: Basic, I\u2019ll explain it clearly but still give you all the details you need.\n\n\ud83d\udcca Calculating Total Sales for Q1 in Excel\n1. Understand What Q1 Means\nQ1 = First quarter of the year = January, February, March.\n\nSo we need to add up all sales records where the date falls in those months.\n\n2. If Sales Data Is Already Filtered by Q1\nIf your worksheet already has a column just for Q1 sales, then it\u2019s very simple:\n\n=SUM(C2:C20)\nWhere C2:C20 is the range containing Q1 sales values.\n\n3. If You Have a Date Column (More Common)\nImagine you have this dataset:\n\nDate\tRegion\tSales\n05-Jan-2024\tEast\t500\n12-Feb-2024\tWest\t700\n20-Apr-2024\tNorth\t900\nHere, you want to sum only Jan\u2013Mar.\n\nOption A: Use SUMIFS\n=SUMIFS(C2:C100, A2:A100, \">=01-Jan-2024\", A2:A100, \"<=31-Mar-2024\")\nC2:C100 \u2192 sales values.\n\nA2:A100 \u2192 date column.\n\nThe criteria make sure only dates from Jan 1 to Mar 31 are included.\n\n\u2705 This gives you total sales for Q1.\n\nOption B: Use MONTH() inside SUMPRODUCT\n=SUMPRODUCT((MONTH(A2:A100)<=3)*(C2:C100))\nMONTH(A2:A100)<=3 \u2192 checks if the date is Jan, Feb, or Mar.\n\nMultiplies by sales values to include only those.\n\n4. If Using a PivotTable (Beginner-Friendly)\nInsert a PivotTable from your dataset.\n\nDrag Date to Rows and Sales to Values.\n\nGroup Dates \u2192 Right-click a date \u2192 Group \u2192 By Quarters.\n\nNow you\u2019ll see totals for Q1, Q2, Q3, Q4 automatically.\n\n\u2705 This is the easiest if you\u2019re reporting by quarter.\n\n\ud83c\udfaf Quick Answer (Basic Level)\nIf you already have Q1 sales in one column \u2192\n\n=SUM(C2:C20)\nIf you have dates \u2192\n\n=SUMIFS(SalesRange, DateRange, \">=01-Jan-2024\", DateRange, \"<=31-Mar-2024\")\n\ud83d\udc49 Do you want me to also show you how to make this dynamic, so instead of hardcoding Jan\u2013Mar, you could select a quarter from a dropdown and automatically see the total?\n\nYou said:\nGiven messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel?\nChatGPT said:\nThat\u2019s a great practical question \ud83d\udc4d \u2014 and one many analysts face when dealing with weekly messy transaction CSVs. The key in Excel is to design a repeatable, semi-automated pipeline so you don\u2019t waste time cleaning manually each week. Let\u2019s break it into steps.\n\n\u2699\ufe0f Building a Repeatable Data Pipeline in Excel\n1. Identify the Problems in Your CSVs (Messy Data Issues)\nTypical issues in raw CSVs:\n\nExtra headers, blank rows, merged cells.\n\nWrong data types (numbers stored as text, inconsistent dates).\n\nDuplicate rows or missing values.\n\nExtra columns you don\u2019t need.\n\nInconsistent formatting (e.g., \u201cEast\u201d vs \u201ceast\u201d vs \u201cEAST\u201d).\n\nYour pipeline should be designed to clean and standardize these automatically.\n\n2. Use Power Query (Get & Transform)\nThe best tool in Excel for repeatable pipelines is Power Query.\n\nSteps:\nGo to Data \u2192 Get Data \u2192 From File \u2192 From Text/CSV.\n\nSelect your weekly CSV file.\n\nIn the Power Query Editor:\n\nRemove top rows / blank rows.\n\nRename columns consistently.\n\nChange data types (Sales = number, Date = date).\n\nFilter out irrelevant rows (like headers repeated mid-file).\n\nSplit or merge columns if necessary.\n\nTrim & clean text (Transform \u2192 Format).\n\nRemove duplicates if needed.\n\nClick Close & Load \u2192 load into an Excel Table.\n\n\ud83d\udca1 Each week, when a new CSV arrives (with same structure), you just hit Refresh All \u2014 Power Query reapplies all those steps automatically.\n\n3. Standardize File Location (Optional but Useful)\nSave all weekly CSVs into the same folder.\n\nUse Data \u2192 Get Data \u2192 From Folder.\n\nPower Query will combine all CSVs in that folder into a single cleaned dataset.\n\nEach week, drop the new CSV into that folder, refresh, and it\u2019s included.\n\n\u2705 No need to manually import each new file!\n\n4. Automate Data Checks\nAdd conditional columns to flag issues (e.g., missing customer IDs, negative sales).\n\nUse IF or Power Query conditional logic to highlight errors.\n\nExample: If SaleAmount < 0, flag as \u201cCheck Transaction\u201d.\n\n5. Build Reporting Layer (PivotTables & Charts)\nOnce you have the clean dataset:\n\nCreate PivotTables for weekly/monthly totals, sales by region, etc.\n\nAdd PivotCharts for visualization.\n\nInsert Slicers/Timelines for interactive filtering.\n\nBecause everything is linked to the Power Query output table, refreshing updates the dashboard automatically.\n\n6. Document & Save the Pipeline\nSave your steps in Power Query (they are automatically stored).\n\nOptionally rename steps in the Query Editor so it\u2019s clear what each step does (e.g., \u201cRemove Blank Rows\u201d, \u201cConvert to Date\u201d).\n\nKeep a simple README sheet in your workbook explaining:\n\nWhere to place new CSVs.\n\nHow to refresh data.\n\nWhat the output tables/dashboards mean.\n\n7. Extra Enhancements\nDynamic Naming: Use parameters in Power Query to handle files with different names (e.g., \u201cTransactions_Week36.csv\u201d).\n\nScheduled Refresh: If using Power BI or Office 365, you can automate refresh schedules (Excel alone requires manual refresh).\n\nMacros (VBA): For repetitive post-processing tasks outside Power Query, you can add a macro (e.g., formatting reports, emailing files).\n\n\ud83c\udfaf Summary\nThe most efficient way to handle messy weekly CSVs in Excel is:\n\nImport with Power Query \u2192 clean & transform once.\n\nSave transformations \u2192 steps are reusable every week.\n\nLoad to a clean table \u2192 used by PivotTables/Charts.\n\nRefresh each week \u2192 drop in new CSVs, click Refresh All, done.\n\n\ud83d\udc49 Would you like me to also show you a step-by-step example Power Query pipeline (with sample messy CSV data, transformation steps, and final cleaned table) so you could copy the approach directly?\n\nYou said:\nQuestion 6 of 6 \u2014 Level: Intermediate\n\nExplain the difference between COUNTIF and SUMIF functions.\nChatGPT said:\nGreat \u2014 let\u2019s dive into this step by step and compare COUNTIF and SUMIF, since they\u2019re similar but serve different purposes.\n\n\ud83d\udccc COUNTIF vs SUMIF in Excel\n1. What They Do\nCOUNTIF \u2192 Counts the number of cells that meet a condition.\n\nSUMIF \u2192 Sums (adds up) the values in cells that meet a condition.\n\n2. Syntax\nCOUNTIF\n=COUNTIF(range, criteria)\nrange \u2192 The cells you want to evaluate.\n\ncriteria \u2192 The condition to match (e.g., \">100\", \"East\", A1).\n\n\u2705 Returns how many cells meet that condition.\n\nSUMIF\n=SUMIF(range, criteria, [sum_range])\nrange \u2192 The cells you want to check for the condition.\n\ncriteria \u2192 The condition (same as COUNTIF).\n\nsum_range (optional) \u2192 The cells to add if condition is met.\n\n\u2705 Returns the total of the matching numbers.\n\n3. Examples\nCOUNTIF Example\nDataset:\n\nRegion\tSales\nEast\t120\nWest\t90\nEast\t150\nNorth\t80\nFormula:\n\n=COUNTIF(A2:A5, \"East\")\n\ud83d\udc49 Counts how many times East appears in column A.\nResult = 2.\n\nSUMIF Example\nUsing the same dataset:\n\n=SUMIF(A2:A5, \"East\", B2:B5)\n\ud83d\udc49 Sums sales where Region = East.\nResult = 120 + 150 = 270.\n\n4. Key Differences\nFeature\tCOUNTIF\tSUMIF\nPurpose\tCounts cells matching criteria\tSums values matching criteria\nReturn type\tA number of items\tA total (sum)\nParameters\trange, criteria\trange, criteria, [sum_range]\nUse case\t\u201cHow many orders over $100?\u201d\t\u201cWhat\u2019s the total sales over $100?\u201d\n5. When to Use\nUse COUNTIF if you need to count occurrences (frequency).\n\nUse SUMIF if you need to aggregate totals (value sums).\n\n\u2705 Quick Recap:\n\nCOUNTIF = counts how many cells meet a condition.\n\nSUMIF = sums the values of cells that meet a condition.\n\n\ud83d\udc49 Since this is Intermediate level, would you like me to also explain the multi-condition versions (COUNTIFS and SUMIFS) and how they extend these functions?\n\n",
+        "score": 56,
+        "rationale": "Detected concepts: PivotTable, Power Query. Answer length indicates detail (+10).",
+        "recommendations": []
+      }
+    ],
+    "average_score": 21.833333333333332
+  },
+  {
+    "timestamp": "2025-09-12T21:07:30.070200",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T21:07:40.025474",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T21:08:44.416280",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T21:08:49.674184",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T22:53:45.274844",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T22:53:54.616416",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T22:54:08.739813",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T22:54:10.028792",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T22:57:44.466681",
+    "transcript": [
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions).",
+        "level": "intermediate",
+        "answer": "yjgsfh",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 8,
+        "question": "Explain the difference between COUNTIF and SUMIF functions.",
+        "level": "intermediate",
+        "answer": "erfgf",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel?",
+        "level": "basic",
+        "answer": "rew",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 9,
+        "question": "How would you create a dynamic dashboard combining PivotTables and charts?",
+        "level": "advanced",
+        "answer": "efr",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID?",
+        "level": "intermediate",
+        "answer": "uytre",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 5,
+        "question": "Given messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel?",
+        "level": "advanced",
+        "answer": "eruuyjtr",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  },
+  {
+    "timestamp": "2025-09-12T23:04:15.306554",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T23:04:25.243071",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T23:06:34.921103",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T23:06:38.825631",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T23:07:06.641801",
+    "transcript": [
+      {
+        "question_id": 7,
+        "question": "How do you use conditional formatting to highlight top 10 values in Excel?",
+        "level": "basic",
+        "answer": "ydgfagufhi",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel?",
+        "level": "basic",
+        "answer": "uhduhfoi",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas.",
+        "level": "advanced",
+        "answer": "fshdgsilh",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references.",
+        "level": "basic",
+        "answer": "fhdjhf",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 8,
+        "question": "Explain the difference between COUNTIF and SUMIF functions.",
+        "level": "intermediate",
+        "answer": "hdifhjlslf",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID?",
+        "level": "intermediate",
+        "answer": "hdfkshafl",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  },
+  {
+    "timestamp": "2025-09-12T23:08:47.644933",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T23:08:53.314038",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T23:09:50.426675",
+    "transcript": [
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel?",
+        "level": "basic",
+        "answer": "dcrftgybhu",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas.",
+        "level": "advanced",
+        "answer": "ertfgyhuji",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 5,
+        "question": "Given messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel?",
+        "level": "advanced",
+        "answer": "edrftgyhui",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references.",
+        "level": "basic",
+        "answer": "rftgybhun",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID?",
+        "level": "intermediate",
+        "answer": "5rtgyhu",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 7,
+        "question": "How do you use conditional formatting to highlight top 10 values in Excel?",
+        "level": "basic",
+        "answer": "edrftvhu",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  },
+  {
+    "timestamp": "2025-09-12T23:09:57.700272",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T23:10:00.214174",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T23:11:42.855562",
+    "transcript": [
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions).",
+        "level": "intermediate",
+        "answer": "aihsuguuudh",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID?",
+        "level": "intermediate",
+        "answer": "asdfred",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas.",
+        "level": "advanced",
+        "answer": "wdsed",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 8,
+        "question": "Explain the difference between COUNTIF and SUMIF functions.",
+        "level": "intermediate",
+        "answer": "wdsse",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel?",
+        "level": "basic",
+        "answer": "werte",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 9,
+        "question": "How would you create a dynamic dashboard combining PivotTables and charts?",
+        "level": "advanced",
+        "answer": "edfef",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  },
+  {
+    "timestamp": "2025-09-12T23:11:48.069196",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T23:12:41.716213",
+    "transcript": [
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references.",
+        "level": "basic",
+        "answer": "rtyuiop",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 5,
+        "question": "Given messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel?",
+        "level": "advanced",
+        "answer": "fdfygui",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions).",
+        "level": "intermediate",
+        "answer": "dthfyjfguk",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas.",
+        "level": "advanced",
+        "answer": "ugugug",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID?",
+        "level": "intermediate",
+        "answer": "fhjvhj",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 8,
+        "question": "Explain the difference between COUNTIF and SUMIF functions.",
+        "level": "intermediate",
+        "answer": "fjhgk",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  },
+  {
+    "timestamp": "2025-09-12T23:19:30.449769",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T23:24:40.145933",
+    "transcript": [
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas.",
+        "level": "advanced",
+        "answer": "dfghjnk",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references.",
+        "level": "basic",
+        "answer": "fghjk",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 8,
+        "question": "Explain the difference between COUNTIF and SUMIF functions.",
+        "level": "intermediate",
+        "answer": "fgshjk",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions).",
+        "level": "intermediate",
+        "answer": "tfghjuk",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 7,
+        "question": "How do you use conditional formatting to highlight top 10 values in Excel?",
+        "level": "basic",
+        "answer": "dfghjk",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel?",
+        "level": "basic",
+        "answer": "hbsk",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  },
+  {
+    "timestamp": "2025-09-12T23:25:04.259703",
+    "transcript": [
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas.",
+        "level": "advanced",
+        "answer": "dfghjnk",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references.",
+        "level": "basic",
+        "answer": "fghjk",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 8,
+        "question": "Explain the difference between COUNTIF and SUMIF functions.",
+        "level": "intermediate",
+        "answer": "fgshjk",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions).",
+        "level": "intermediate",
+        "answer": "tfghjuk",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 7,
+        "question": "How do you use conditional formatting to highlight top 10 values in Excel?",
+        "level": "basic",
+        "answer": "dfghjk",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel?",
+        "level": "basic",
+        "answer": "hbsk",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  },
+  {
+    "timestamp": "2025-09-12T23:31:20.281089",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T23:32:59.282024",
+    "transcript": [],
+    "average_score": 0
+  },
+  {
+    "timestamp": "2025-09-12T23:42:10.228968",
+    "transcript": [
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references.",
+        "level": "basic",
+        "answer": "hgfg",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 9,
+        "question": "How would you create a dynamic dashboard combining PivotTables and charts?",
+        "level": "advanced",
+        "answer": "ff",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 5,
+        "question": "Given messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel?",
+        "level": "advanced",
+        "answer": "jhguidhg",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel?",
+        "level": "basic",
+        "answer": "hgudhigu",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID?",
+        "level": "intermediate",
+        "answer": "hufihui",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions).",
+        "level": "intermediate",
+        "answer": "hiuhfd",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  },
+  {
+    "timestamp": "2025-09-12T23:45:13.560545",
+    "transcript": [
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references.",
+        "level": "basic",
+        "answer": "hgfg",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 9,
+        "question": "How would you create a dynamic dashboard combining PivotTables and charts?",
+        "level": "advanced",
+        "answer": "ff",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 5,
+        "question": "Given messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel?",
+        "level": "advanced",
+        "answer": "jhguidhg",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel?",
+        "level": "basic",
+        "answer": "hgudhigu",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID?",
+        "level": "intermediate",
+        "answer": "hufihui",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions).",
+        "level": "intermediate",
+        "answer": "hiuhfd",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  },
+  {
+    "timestamp": "2025-09-12T23:47:33.730874",
+    "transcript": [
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID?",
+        "level": "intermediate",
+        "answer": "ds",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 8,
+        "question": "Explain the difference between COUNTIF and SUMIF functions.",
+        "level": "intermediate",
+        "answer": "jcjkfbiu",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas.",
+        "level": "advanced",
+        "answer": "hfkshkjfh",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 5,
+        "question": "Given messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel?",
+        "level": "advanced",
+        "answer": "hkhfihdf",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 7,
+        "question": "How do you use conditional formatting to highlight top 10 values in Excel?",
+        "level": "basic",
+        "answer": "kjhhf",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references.",
+        "level": "basic",
+        "answer": "jkhkdhf",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  },
+  {
+    "timestamp": "2025-09-12T23:52:55.628739",
+    "transcript": [
+      {
+        "question_id": 3,
+        "question": "How would you lookup a customer's email in a large table given their ID?",
+        "level": "intermediate",
+        "answer": "vlookup",
+        "score": 17,
+        "rationale": "Detected concepts: VLOOKUP.",
+        "recommendations": []
+      },
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel?",
+        "level": "basic",
+        "answer": "=sum(Q1)",
+        "score": 23,
+        "rationale": "Detected concepts: SUM.",
+        "recommendations": []
+      },
+      {
+        "question_id": 5,
+        "question": "Given messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel?",
+        "level": "advanced",
+        "answer": "1. Ingest the CSVs\nUse Power Query (Get & Transform Data) in Excel instead of just opening the CSVs.\n\nGo to Data \u2192 Get Data \u2192 From File \u2192 From Folder if you receive multiple CSVs per week.\n\nPoint it at the folder where you drop the weekly files. Power Query will automatically combine them.\n\nIf it\u2019s just one CSV per week, use Get Data \u2192 From Text/CSV.\n\n\u2705 Benefit: Each week, you can simply replace or drop the new CSV in the folder and refresh, without redoing steps.\n\n2. Clean and Transform the Data\nIn Power Query, define cleaning steps once \u2014 then they\u2019ll be re-applied every refresh:\n\nStandardize column names (rename to consistent headers like Date, CustomerID, Amount, etc.).\n\nChange data types (e.g., ensure dates are real dates, amounts are numbers).\n\nHandle messy fields:\n\nSplit columns (e.g., \"Name \u2013 ID\" \u2192 two columns).\n\nRemove extra spaces or special characters.\n\nReplace or filter out invalid entries.\n\nAdd calculated columns if needed (e.g., fiscal period, transaction category, standardize payment methods).\n\nAppend multiple weeks into one master dataset if using a folder query.\n\n\u2705 Benefit: You do the cleanup once; Excel records all steps in the Power Query editor.\n\n3. Load the Data into a Data Model\nLoad the cleaned dataset into the Data Model (instead of just a flat sheet).\n\nThis allows:\n\nRelationships if you have lookup tables (e.g., customer master, product codes).\n\nScalability (Power Pivot can handle much larger volumes than normal Excel worksheets).\n\nConsistent reporting across weeks.\n\n4. Automate Analysis with PivotTables / PivotCharts\nBuild PivotTables from the cleaned data model:\n\nSales by week/month.\n\nTransactions by customer/product.\n\nTrend charts.\n\nUse Slicers or Timelines for easy filtering by period or category.\n\n\u2705 Benefit: The analysis updates itself when new data comes in \u2014 no re-building reports.\n\n5. Create a Refresh Workflow\nEach week:\n\nDrop the new CSV(s) into the folder (or overwrite the existing one).\n\nOpen your Excel workbook.\n\nClick Refresh All.\n\nYour data and reports update automatically.\n\nOptional:\n\nRecord a short VBA macro (or assign a button) to refresh everything in one click.\n\nUse Power Automate (if available) to copy CSVs into the right folder automatically.\n\n6. Document & Version\nDocument your steps briefly in the workbook (e.g., a sheet named README).\n\nKeep a versioned backup of the workbook in case Power Query steps need rollback.\n\nIf multiple people use the file, lock transformation steps and provide only slicers/filters.\n\nExample Workflow in Practice\nFolder WeeklyCSVs contains raw transaction CSVs.\n\nPower Query combines all CSVs \u2192 cleans data (renames headers, fixes dates, normalizes amounts).\n\nData loads into the model \u2192 PivotTables show \u201cWeekly Revenue\u201d and \u201cTop Customers.\u201d\n\nEvery Monday, you just drop in the new CSV \u2192 hit Refresh All \u2192 reports update in seconds.\n\n",
+        "score": 56,
+        "rationale": "Detected concepts: PivotTable, Power Query. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions).",
+        "level": "intermediate",
+        "answer": "=SUMIFS(C2:C100, A2:A100, \"East\", B2:B100, \"A\")\n",
+        "score": 17,
+        "rationale": "Detected concepts: SUMIFS.",
+        "recommendations": []
+      },
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas.",
+        "level": "advanced",
+        "answer": "1. Power Query (Get & Transform)\nRole: ETL (Extract, Transform, Load)\n\nWhen to use:\n\nRaw data is messy, inconsistent, or large.\n\nYou need to combine multiple sources (e.g., weekly CSVs, different regions\u2019 files).\n\nYou want to automate cleanup steps (rename headers, fix types, split columns, filter rows, unpivot).\n\nYou need grouped aggregations before loading into Excel (e.g., \u201cSales by Region and Product\u201d).\n\nData size exceeds what formulas can handle comfortably (hundreds of thousands to millions of rows).\n\nStrengths:\n\nCreates a repeatable pipeline \u2192 one-click refresh.\n\nHandles data reshaping (e.g., unpivoting monthly columns into rows).\n\nScales much better than formula-driven solutions.\n\nLimitations:\n\nNot interactive \u2014 more about preparation than ad hoc analysis.\n\nTransformations are step-based, not cell-based (you don\u2019t \u201csee\u201d formulas).\n\nIf you need instant \u201cwhat-if\u201d analysis, PQ alone isn\u2019t enough.\n\n\ud83d\udd39 2. PivotTables (and PivotCharts)\nRole: Interactive aggregation & summarization\n\nWhen to use:\n\nYou want dynamic summaries of already-clean data.\n\nStakeholders need to slice and dice by multiple dimensions (Region, Product, Customer, Date).\n\nYou need quick aggregations (Sum, Count, Average, % of total).\n\nYou\u2019re building interactive reports/dashboards (with slicers, timelines).\n\nStrengths:\n\nExtremely fast at summarizing millions of rows (when backed by the Data Model/Power Pivot).\n\nNon-technical users can self-serve analysis by dragging fields.\n\nBuilt-in calculated fields, grouping, and filters reduce the need for formulas.\n\nLimitations:\n\nNot as flexible for row-level calculations (e.g., transaction-level formulas).\n\nFormatting can be clunky.\n\nHarder to embed in complex formula-driven models.\n\n\ud83d\udd39 3. Formulas (SUMIFS, INDEX/XLOOKUP, LAMBDA, Dynamic Arrays)\nRole: Custom logic and cell-level control\n\nWhen to use:\n\nYou need precise, customized calculations not easily expressed in PivotTables.\n\nBuilding dashboards or models where outputs must live in specific cells.\n\nImplementing business rules (e.g., tiered pricing, conditional allocations).\n\nSmall-to-medium datasets where direct formulas are faster than firing up PQ.\n\nYou need dynamic interactivity (e.g., dropdown-driven SUMIFS).\n\nStrengths:\n\nUltimate flexibility \u2014 anything from SUMIFS to recursive calculations via LAMBDA.\n\nIntegrates tightly with what-if models and scenario planning.\n\nWorks directly in the sheet, so immediate feedback.\n\nLimitations:\n\nScalability: heavy formulas (SUMIFS, ARRAY, volatile functions) slow down large files.\n\nEasy to break if references aren\u2019t carefully managed.\n\nLess transparent than Power Query (complex formula logic can be opaque).\n\n\ud83d\udd39 Putting It Together \u2014 When Each Shines\nThink of it as a layered pipeline:\n\nPower Query \u2192 Get messy CSVs, clean, standardize \u2192 produce a tidy table.\n\nPivotTables \u2192 Summarize and analyze the tidy dataset (sales by Region, Product, Time).\n\nFormulas \u2192 Build final calculations, KPIs, dashboards, and custom business logic.\n\n\ud83d\udd11 Rules of Thumb\nData ingestion / prep \u2192 Power Query.\n\nExploration & summarization \u2192 PivotTable.\n\nCustom reporting / modeling \u2192 Formulas.\n\nScalability needed (millions of rows) \u2192 Power Query + Data Model + PivotTables (not formulas).\n\nQuick ad hoc check \u2192 Formulas or PivotTable (skip PQ unless it\u2019s recurring).\n\n\n",
+        "score": 80,
+        "rationale": "Detected concepts: Array Formula, PivotTable, Power Query. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 9,
+        "question": "How would you create a dynamic dashboard combining PivotTables and charts?",
+        "level": "advanced",
+        "answer": "\ud83d\udd39 1. Data Foundation\nUse a structured data source:\n\nIf weekly CSVs \u2192 process with Power Query into a clean, normalized table (Date, Region, Product, Sales, etc.).\n\nLoad into the Data Model so PivotTables share one backend and refresh quickly.\n\nAvoid flat static ranges \u2014 use Excel Tables or PQ outputs \u2192 this makes everything dynamic.\n\n\ud83d\udd39 2. PivotTable Setup\nCreate multiple PivotTables, each answering a specific business question:\n\nSales by Region.\n\nSales by Product Category.\n\nSales Trend (time series).\n\nTop 10 Customers / Products.\n\nKeep them on a hidden \u201cbackend\u201d sheet or in a grid layout if you want them visible.\n\n\u26a1 Tip: Use Power Pivot measures (DAX) instead of calculated fields for advanced KPIs (e.g., YoY growth, % of total, rolling averages).\n\n\ud83d\udd39 3. PivotCharts (Visualization Layer)\nInsert PivotCharts linked to the PivotTables:\n\nColumn/Bar \u2192 comparisons (e.g., sales by region).\n\nLine \u2192 trends (e.g., monthly sales).\n\nPie/Donut (sparingly) \u2192 share-of-total.\n\nCombo Charts \u2192 actual vs target.\n\nFormat professionally:\n\nRemove grey backgrounds, buttons, and clutter.\n\nUse consistent color palettes tied to categories (e.g., Products always in the same color).\n\nAdd data labels or KPIs (e.g., \u201cSales Growth: +12%\u201d).\n\n\ud83d\udd39 4. Interactivity (Slicers & Timelines)\nAdd Slicers for key dimensions: Region, Product, Channel.\n\nAdd a Timeline slicer for dates.\n\nConnect all PivotTables/Charts to the same slicers (via Report Connections).\n\u2192 This makes the whole dashboard respond to a single filter click.\n\n\u26a1 Advanced trick:\n\nUse disconnected slicers with formulas (CUBE functions) for custom filtering logic.\n\n\ud83d\udd39 5. Dynamic Layout & Navigation\nPlace charts on a dedicated Dashboard sheet, clean and uncluttered.\n\nUse a grid layout: KPIs at top, charts below, filters on the side/top.\n\nApply named ranges / dynamic titles:\n\nExample: =\"Sales Dashboard \u2013 \"&Slicer_Selected_Region \u2192 chart headers that update when a slicer changes.\n\nUse linked shapes/buttons for navigation (e.g., \u201cGo to Detail View\u201d).\n\n\ud83d\udd39 6. Enhancements for Advanced Dashboards\nKPI Cards:\n\nCreate small PivotTables that output a single number (e.g., Total Sales).\n\nLink them to text boxes/shapes via =GETPIVOTDATA.\n\nFormat them as KPI tiles.\n\nDynamic Conditional Formatting:\n\nHeatmaps or traffic lights for KPIs.\n\nDrill-through / Detail Tables:\n\nEnable users to double-click a value to see underlying transactions.\n\nHybrid with Formulas:\n\nUse CUBE formulas to pull PivotTable measures into specific cells \u2192 full flexibility in layouts without being locked into PivotTable formatting.\n\n\ud83d\udd39 7. Refresh & Distribution\nAutomate Refresh All (Power Query + PivotTables).\n\nProtect the dashboard sheet so users only interact with slicers.\n\nDistribute as:\n\nStatic snapshot (PDF) for stakeholders.\n\nInteractive Excel file for power users.\n\n",
+        "score": 56,
+        "rationale": "Detected concepts: PivotTable, Power Query. Answer length indicates detail (+10).",
+        "recommendations": []
+      }
+    ],
+    "average_score": 41.5
+  },
+  {
+    "timestamp": "2025-09-12T23:58:53.149986",
+    "transcript": [
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions).",
+        "level": "intermediate",
+        "answer": "=SUMIFS(B:B, A:A, \">=1/1/2025\", A:A, \"<=3/31/2025\")\n",
+        "score": 17,
+        "rationale": "Detected concepts: SUMIFS.",
+        "recommendations": []
+      },
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas.",
+        "level": "advanced",
+        "answer": " When to Use a PivotTable\nPurpose: Summarizing and analyzing data quickly.\n\nBest for:\n\nAggregating (sums, averages, counts).\n\nGrouping by categories (e.g., region, product, quarter).\n\nCreating quick reports with drag-and-drop.\n\nExample: You have 10,000 rows of sales data and want to instantly see total sales by product and quarter.\n\nWhy choose PivotTable: Fast, interactive, no formulas required. But it\u2019s not great for cleaning or transforming raw data.\n\n2. When to Use Power Query\nPurpose: Data transformation and automation before analysis.\n\nBest for:\n\nImporting data from multiple sources (CSV, databases, web, etc.).\n\nCleaning messy data (remove blanks, split columns, merge tables).\n\nCombining multiple files (e.g., monthly sales files into one dataset).\n\nExample: You get 12 Excel files (one per month) and need them merged into a single table every month.\n\nWhy choose Power Query: Saves huge amounts of manual work, repeatable steps, and handles ETL (Extract, Transform, Load). But it\u2019s not for complex calculations inside the model (you\u2019d still use formulas or PivotTables afterward).\n\n3. When to Use Formulas\nPurpose: Custom calculations, flexibility, and cell-level control.\n\nBest for:\n\nCalculations that PivotTables can\u2019t handle easily (e.g., row-by-row logic, IF statements, LOOKUPs).\n\nCreating dashboards with dynamic metrics.\n\nSituations where you need results directly in cells, not just a summarized table.\n\nExample: You want to calculate a commission = 5% of sales if sales > $10,000 (requires logic).\n\nWhy choose formulas: Flexible and precise. But formulas can get complex, hard to maintain, and slower on large datasets.\n\n",
+        "score": 56,
+        "rationale": "Detected concepts: PivotTable, Power Query. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 9,
+        "question": "How would you create a dynamic dashboard combining PivotTables and charts?",
+        "level": "advanced",
+        "answer": "Prepare the Data\nMake sure your data is in a structured table (Ctrl + T).\n\nExample: columns = Date | Region | Product | Sales | Quantity.\n\nThis ensures PivotTables auto-expand when new data is added.\n\n2. Insert PivotTables\nGo to Insert \u2192 PivotTable.\n\nPlace it on a new worksheet (recommended).\n\nCreate multiple PivotTables depending on what you want to show:\n\nTotal Sales by Region\n\nSales by Product\n\nSales Trend by Month/Quarter\n\n3. Add Charts Linked to PivotTables\nSelect a PivotTable \u2192 go to Insert \u2192 PivotChart.\n\nChoose appropriate chart types:\n\nColumn/Bar \u2192 Comparison (e.g., sales by region).\n\nLine \u2192 Trend (e.g., sales over time).\n\nPie/Donut \u2192 Share (e.g., % by product).\n\nPlace charts on the dashboard sheet.\n\n4. Add Slicers and Timelines (Interactivity)\nSelect a PivotTable \u2192 Insert Slicer \u2192 choose fields like Region, Product.\n\nSelect a PivotTable \u2192 Insert Timeline \u2192 for the Date field.\n\nConnect slicers/timelines to multiple PivotTables (right-click slicer \u2192 Report Connections).\n\nNow when you filter by Region or Quarter, all charts update together.\n\n5. Design the Dashboard Layout\nCreate a separate sheet named \"Dashboard\".\n\nMove PivotCharts and slicers there.\n\nArrange in a grid:\n\nTop row: KPIs (cards made with PivotTables + formatting).\n\nMiddle: Charts (trend, comparison, share).\n\nSide: Slicers for interactivity.\n\n6. Automate Data Refresh\nIf data changes: right-click PivotTable \u2192 Refresh (or use Refresh All).\n\nIf using Power Query as a source \u2192 Refresh All updates everything.",
+        "score": 56,
+        "rationale": "Detected concepts: PivotTable, Power Query. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 5,
+        "question": "Given messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel?",
+        "level": "advanced",
+        "answer": "1. Organize Your Source Files\nPut all weekly CSVs into a single folder (e.g., C:\\Reports\\Transactions).\n\nMake sure each file has the same column structure (e.g., Date | Customer | Product | Amount).\n\nNaming can vary (e.g., Week1.csv, Week2.csv) \u2014 Power Query can handle that.\n\n2. Use Power Query to Import and Combine\nGo to Data \u2192 Get Data \u2192 From File \u2192 From Folder.\n\nSelect your folder with CSVs.\n\nPower Query will list all files \u2192 Click Combine & Transform.\n\nIn the editor:\n\nRemove unnecessary columns.\n\nFix data types (Date, Number, Text).\n\nHandle missing/duplicate data if needed.\n\nAdd calculated columns if required (e.g., \"Month\" from Date).\n\nClick Close & Load \u2192 Load to a worksheet (or directly to the Data Model).\n\n\u2705 Now every time you drop new CSVs in the folder, a simple Refresh All updates everything.\n\n3. Build PivotTables from the Clean Data\nInsert PivotTables from your Power Query output.\n\nExamples:\n\nSales by Product\n\nSales by Customer Segment\n\nWeekly or Monthly trends\n\n4. Create Dynamic Charts + Dashboard\nTurn PivotTables into PivotCharts.\n\nPlace them in a dashboard sheet.\n\nAdd Slicers/Timelines for filtering by Date, Region, or Customer.\n\n5. Automate the Pipeline\nEach week, just drop the new CSV into the folder.\n\nOpen Excel \u2192 Click Refresh All.\n\nAll data, PivotTables, and dashboard visuals update automatically.",
+        "score": 56,
+        "rationale": "Detected concepts: PivotTable, Power Query. Answer length indicates detail (+10).",
+        "recommendations": []
+      },
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel?",
+        "level": "basic",
+        "answer": "=SUM(B2:B20)\n",
+        "score": 23,
+        "rationale": "Detected concepts: SUM.",
+        "recommendations": []
+      },
+      {
+        "question_id": 7,
+        "question": "How do you use conditional formatting to highlight top 10 values in Excel?",
+        "level": "basic",
+        "answer": "=B2>=LARGE($B$2:$B$100,10)\n",
+        "score": 23,
+        "rationale": "Detected concepts: Cell Reference.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 38.5
+  },
+  {
+    "timestamp": "2025-09-13T00:07:22.365226",
+    "transcript": [
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references.",
+        "level": "basic",
+        "answer": "sd",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas.",
+        "level": "advanced",
+        "answer": "jkhkjgjg",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 5,
+        "question": "Given messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel?",
+        "level": "advanced",
+        "answer": "gjhgkj",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel?",
+        "level": "basic",
+        "answer": "uyuhoi",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 9,
+        "question": "How would you create a dynamic dashboard combining PivotTables and charts?",
+        "level": "advanced",
+        "answer": "uhuho",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions).",
+        "level": "intermediate",
+        "answer": "uhugyg",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  },
+  {
+    "timestamp": "2025-09-13T00:38:30.162874",
+    "transcript": [
+      {
+        "question_id": 5,
+        "question": "Given messy transaction data you receive as CSVs every week, how would you build a repeatable pipeline in Excel?",
+        "level": "advanced",
+        "answer": "hdfuihi",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel?",
+        "level": "basic",
+        "answer": "hidhgoi",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 8,
+        "question": "Explain the difference between COUNTIF and SUMIF functions.",
+        "level": "intermediate",
+        "answer": "dhgihdio",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 7,
+        "question": "How do you use conditional formatting to highlight top 10 values in Excel?",
+        "level": "basic",
+        "answer": "hiofhdhsoi",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas.",
+        "level": "advanced",
+        "answer": "hifgoi",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references.",
+        "level": "basic",
+        "answer": "idggfj",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  },
+  {
+    "timestamp": "2025-09-13T00:43:22.387847",
+    "transcript": [
+      {
+        "question_id": 1,
+        "question": "How would you calculate the total sales for Q1 using Excel?",
+        "level": "basic",
+        "answer": "jkl",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 8,
+        "question": "Explain the difference between COUNTIF and SUMIF functions.",
+        "level": "intermediate",
+        "answer": "iuhihi",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 4,
+        "question": "Describe how you would sum sales by region and product (multiple conditions).",
+        "level": "intermediate",
+        "answer": "hjkjl",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 6,
+        "question": "Explain when you would use a PivotTable vs Power Query vs formulas.",
+        "level": "advanced",
+        "answer": "khoj",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 9,
+        "question": "How would you create a dynamic dashboard combining PivotTables and charts?",
+        "level": "advanced",
+        "answer": "uhhho",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      },
+      {
+        "question_id": 2,
+        "question": "Explain the difference between relative and absolute cell references.",
+        "level": "basic",
+        "answer": "hihij",
+        "score": 0,
+        "rationale": "No target concepts detected by heuristics.",
+        "recommendations": []
+      }
+    ],
+    "average_score": 0.0
+  }
+]
